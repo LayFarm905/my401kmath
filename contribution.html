@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>401(k) Contribution Limits — My 401k Math</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    nav { background: #1e293b; padding: 1rem; text-align: center; border-bottom: 1px solid #334155; }
+    nav a { color: #38bdf8; text-decoration: none; margin: 0 0.75rem; font-weight: 500; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { text-align: center; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 1.5rem; }
+    label { display: block; margin: 0.75rem 0 0.25rem; }
+    input { width: 100%; padding: 0.65rem; border-radius: 0.5rem; border: 1px solid #475569; background: #0f172a; color: #fff; }
+    button { width: 100%; margin-top: 1rem; padding: 0.85rem; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; }
+    .result { margin-top: 1.5rem; background: #0f172a; padding: 1.25rem; border-radius: 0.75rem; }
+    .big { font-size: 1.75rem; font-weight: 700; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Growth</a>
+    <a href="/contribution.html">Limits</a>
+    <a href="/match.html">Match</a>
+    <a href="/roth.html">Roth vs Trad</a>
+    <a href="/fees.html">Fees</a>
+  </nav>
+  <div class="container">
+    <h1>2026 Contribution Limits</h1>
+    <div class="card">
+      <label>Your age on Dec 31, 2026</label>
+      <input type="number" id="age" value="40">
+      <label>Annual salary ($)</label>
+      <input type="number" id="salary" value="80000">
+      <label>Your planned contribution (% of salary)</label>
+      <input type="number" id="pct" value="10" step="0.5">
+      <button onclick="check()">Check limits</button>
+      <div class="result" id="out"></div>
+    </div>
+  </div>
+  <script>
+    function check() {
+      const age = +document.getElementById('age').value;
+      const salary = +document.getElementById('salary').value;
+      const pct = +document.getElementById('pct').value / 100;
+      const planned = salary * pct;
+      let limit = 24500;
+      if (age >= 60 && age <= 63) limit = 35750;
+      else if (age >= 50) limit = 32500;
+      const allowed = Math.min(planned, limit);
+      const status = planned > limit ? 'Over the limit' : 'Within the limit';
+      document.getElementById('out').innerHTML =
+        `<div class="big">${status}</div>` +
+        `2026 employee limit for your age: $${limit.toLocaleString()}<br>` +
+        `Your planned contribution: $${Math.round(planned).toLocaleString()}<br>` +
+        `Amount allowed: $${Math.round(allowed).toLocaleString()}`;
+    }
+    check();
+  </script>
+</body>
+</html>
