@@ -15,50 +15,47 @@
     }
     header {
       text-align: center;
-      padding: 4rem 1.5rem 2rem;
+      padding: 5rem 1.5rem 3rem;
     }
     h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-size: clamp(2.75rem, 7vw, 4.5rem);
       font-weight: 700;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
     }
     .subtitle {
       font-size: 1.25rem;
       color: #94a3b8;
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
     }
     main {
       max-width: 720px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+      padding: 0 1.5rem 4rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
     }
     .card {
       background: #1e293b;
       border-radius: 1rem;
-      padding: 2rem;
-      margin-top: 2rem;
+      padding: 1.75rem;
       border: 1px solid #334155;
     }
     h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
       color: #f1f5f9;
     }
     p {
       color: #cbd5e1;
-      margin-bottom: 1rem;
-    }
-    ul {
-      padding-left: 1.25rem;
-      color: #cbd5e1;
-    }
-    li {
-      margin-bottom: 0.5rem;
+      font-size: 0.975rem;
     }
     footer {
       text-align: center;
@@ -71,20 +68,23 @@
 <body>
   <header>
     <h1>My 401k Math</h1>
-    <p class="subtitle">Clear calculators and tools to understand your 401(k) growth, contributions, and real take-home impact.</p>
+    <p class="subtitle">Simple tools to understand your 401(k) contributions, employer match, and long-term growth.</p>
   </header>
 
   <main>
-    <div class="card">
-      <h2>Coming soon</h2>
-      <p>Free 401(k) math tools including:</p>
-      <ul>
-        <li>Contribution growth calculator</li>
-        <li>Employer match optimizer</li>
-        <li>Roth vs Traditional comparison</li>
-        <li>Fee impact analyzer</li>
-        <li>Retirement projection tools</li>
-      </ul>
+    <div class="grid">
+      <div class="card">
+        <h2>Contribution calculator</h2>
+        <p>See how much you and your employer are adding each year and what it grows to over time.</p>
+      </div>
+      <div class="card">
+        <h2>Match optimizer</h2>
+        <p>Find the minimum contribution needed to capture your full employer match.</p>
+      </div>
+      <div class="card">
+        <h2>Roth vs Traditional</h2>
+        <p>Compare the long-term difference between pre-tax and Roth contributions.</p>
+      </div>
     </div>
   </main>
 
