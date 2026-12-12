@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roth vs Traditional — My 401k Math</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    nav { background: #1e293b; padding: 1rem; text-align: center; border-bottom: 1px solid #334155; }
+    nav a { color: #38bdf8; text-decoration: none; margin: 0 0.75rem; font-weight: 500; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { text-align: center; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 1.5rem; }
+    label { display: block; margin: 0.75rem 0 0.25rem; }
+    input { width: 100%; padding: 0.65rem; border-radius: 0.5rem; border: 1px solid #475569; background: #0f172a; color: #fff; }
+    button { width: 100%; margin-top: 1rem; padding: 0.85rem; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; }
+    .result { margin-top: 1.5rem; background: #0f172a; padding: 1.25rem; border-radius: 0.75rem; }
+    .big { font-size: 1.5rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Growth</a>
+    <a href="/contribution.html">Limits</a>
+    <a href="/match.html">Match</a>
+    <a href="/roth.html">Roth vs Trad</a>
+    <a href="/fees.html">Fees</a>
+  </nav>
+  <div class="container">
+    <h1>Roth vs Traditional</h1>
+    <div class="card">
+      <label>Annual contribution ($)</label>
+      <input type="number" id="contrib" value="15000">
+      <label>Years until retirement</label>
+      <input type="number" id="years" value="30">
+      <label>Expected annual return (%)</label>
+      <input type="number" id="ret" value="7" step="0.5">
+      <label>Current marginal tax rate (%)</label>
+      <input type="number" id="taxNow" value="22">
+      <label>Expected tax rate in retirement (%)</label>
+      <input type="number" id="taxLater" value="22">
+      <button onclick="calc()">Compare</button>
+      <div class="result" id="out"></div>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const contrib = +document.getElementById('contrib').value;
+      const years = +document.getElementById('years').value;
+      const r = +document.getElementById('ret').value / 100;
+      const taxNow = +document.getElementById('taxNow').value / 100;
+      const taxLater = +document.getElementById('taxLater').value / 100;
+
+      // Traditional: full contribution grows, taxed at withdrawal
+      let trad = 0;
+      for (let i = 0; i < years; i++) trad = (trad + contrib) * (1 + r);
+      const tradAfterTax = trad * (1 - taxLater);
+
+      // Roth: after-tax contribution grows tax-free
+      const rothContrib = contrib * (1 - taxNow);
+      let roth = 0;
+      for (let i = 0; i < years; i++) roth = (roth + rothContrib) * (1 + r);
+
+      document.getElementById('out').innerHTML =
+        `<div class="big">Traditional (after tax): $${Math.round(tradAfterTax).toLocaleString()}</div>` +
+        `<div class="big">Roth (tax-free): $${Math.round(roth).toLocaleString()}</div>` +
+        (roth > tradAfterTax ? 'Roth is better in this scenario.' : 'Traditional is better in this scenario.');
+    }
+    calc();
+  </script>
+</body>
+</html>
