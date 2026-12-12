@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Impact — My 401k Math</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    nav { background: #1e293b; padding: 1rem; text-align: center; border-bottom: 1px solid #334155; }
+    nav a { color: #38bdf8; text-decoration: none; margin: 0 0.75rem; font-weight: 500; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { text-align: center; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 1.5rem; }
+    label { display: block; margin: 0.75rem 0 0.25rem; }
+    input { width: 100%; padding: 0.65rem; border-radius: 0.5rem; border: 1px solid #475569; background: #0f172a; color: #fff; }
+    button { width: 100%; margin-top: 1rem; padding: 0.85rem; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; }
+    .result { margin-top: 1.5rem; background: #0f172a; padding: 1.25rem; border-radius: 0.75rem; }
+    .big { font-size: 1.5rem; font-weight: 700; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Growth</a>
+    <a href="/contribution.html">Limits</a>
+    <a href="/match.html">Match</a>
+    <a href="/roth.html">Roth vs Trad</a>
+    <a href="/fees.html">Fees</a>
+  </nav>
+  <div class="container">
+    <h1>Fee Impact Calculator</h1>
+    <div class="card">
+      <label>Starting balance ($)</label>
+      <input type="number" id="start" value="50000">
+      <label>Annual contribution ($)</label>
+      <input type="number" id="contrib" value="10000">
+      <label>Years</label>
+      <input type="number" id="years" value="30">
+      <label>Gross annual return (%)</label>
+      <input type="number" id="ret" value="7" step="0.1">
+      <label>Annual fee (%)</label>
+      <input type="number" id="fee" value="1" step="0.1">
+      <button onclick="calc()">Compare</button>
+      <div class="result" id="out"></div>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const start = +document.getElementById('start').value;
+      const contrib = +document.getElementById('contrib').value;
+      const years = +document.getElementById('years').value;
+      const ret = +document.getElementById('ret').value / 100;
+      const fee = +document.getElementById('fee').value / 100;
+
+      let noFee = start;
+      let withFee = start;
+      for (let i = 0; i < years; i++) {
+        noFee = noFee * (1 + ret) + contrib;
+        withFee = withFee * (1 + ret - fee) + contrib;
+      }
+      const lost = noFee - withFee;
+      document.getElementById('out').innerHTML =
+        `<div class="big">Without fees: $${Math.round(noFee).toLocaleString()}</div>` +
+        `<div class="big">With ${ (fee*100).toFixed(1) }% fees: $${Math.round(withFee).toLocaleString()}</div>` +
+        `Fees cost you approximately $${Math.round(lost).toLocaleString()}`;
+    }
+    calc();
+  </script>
+</body>
+</html>
